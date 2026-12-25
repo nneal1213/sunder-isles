@@ -13,7 +13,7 @@ html,body{height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 'IM Fell English',Georgia,serif;overflow:hidden;user-select:none;-webkit-user-select:none}
 #stage,#stage canvas,#edge{position:absolute;inset:0;width:100%;height:100%;display:block}
 #edge{pointer-events:none;background:radial-gradient(ellipse at center,transparent 62%,rgba(92,54,18,.38) 100%)}
-#view{touch-action:none;cursor:grab}#view.drag{cursor:grabbing}#rope{pointer-events:none}
+#view{touch-action:none;cursor:grab}#view.drag{cursor:grabbing}
 button{font:inherit;color:var(--pale);background:var(--ink);border:0;border-radius:3px;padding:9px 20px;min-height:44px;cursor:pointer}
 button:hover{background:#5a3a1c}button:disabled{opacity:.4;cursor:default}
 button.quiet{background:var(--pale);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}button.quiet:hover{background:#fff6dc}
@@ -23,7 +23,7 @@ button.quiet{background:var(--pale);color:var(--ink);box-shadow:inset 0 0 0 1.5p
 </style>
 </head>
 <body>
-<div id="stage"><canvas id="view" aria-label="First-person view from the catapult"></canvas><canvas id="map" aria-label="Map of both islands"></canvas><canvas id="rope"></canvas></div>
+<div id="stage"><canvas id="view" aria-label="First-person view from the catapult"></canvas><canvas id="map" aria-label="Map of both islands"></canvas></div>
 <div id="edge"></div>
 
 <style>
@@ -390,16 +390,6 @@ addEventListener('keydown',e=>{if(!$('menu').hidden){if(e.key=='Escape')menu(fal
   if(e.key==' '&&e.target.tagName!='BUTTON'){e.preventDefault();fire()}});
 addEventListener('keyup',e=>delete keys[e.key]);addEventListener('blur',()=>keys={});
 
-const rope=$('rope'),rc=rope.getContext('2d');
-function drawRope(){        // a knotted rope: pull it down, let go. The red tag remembers your last pull.
-  rc.setTransform(DPR,0,0,DPR,0,0);rc.clearRect(0,0,W,H);if(G.phase!='aim')return;
-  const L=pullMax()*.62,x=Math.min(W-46,W/2+Math.min(330,W*.4)),y=H-L-104,c=cat();
-  rc.lineCap='round';rc.strokeStyle=INK;rc.lineWidth=7;rc.beginPath();rc.moveTo(x,y);rc.lineTo(x,y+L);rc.stroke();rc.strokeStyle='#dcc28a';rc.lineWidth=4;rc.stroke();
-  for(let i=0;i<=8;i++){rc.beginPath();rc.ellipse(x,y+L*i/8,i%4?6:9,i%4?4:5.5,0,0,7);rc.fillStyle='#c39c5a';rc.fill();rc.strokeStyle=INK;rc.lineWidth=1.5;rc.stroke()}
-  if(c.pull){const Y=y+L*c.pull;rc.fillStyle=COL[G.turn];rc.beginPath();rc.moveTo(x-10,Y);rc.lineTo(x-28,Y-8);rc.lineTo(x-28,Y+8);rc.closePath();rc.fill();rc.stroke()}
-  const Y=y+L*aim.pull;rc.beginPath();rc.arc(x,Y,13,0,7);rc.fillStyle='#75654f';rc.fill();rc.strokeStyle=INK;rc.lineWidth=2.5;rc.stroke();
-}
-
 /* ---------- Animation ---------- */
 function burst(kind,x,y,z){const cols=kind=='sea'?['#f5e9c9','#e6d4a6','#8a6535']:['#d8bd80','#a87a3c',INK];
   bits.forEach((b,i)=>{b.visible=true;b.material.color.set(cols[i%3]);b.position.set(x,y+1,z);const a=Math.random()*6.28,s=4+Math.random()*13;b.v.set(Math.cos(a)*s,14+Math.random()*(kind=='sea'?26:18),Math.sin(a)*s)});shake=calm?0:kind=='sea'?.25:1}
@@ -437,7 +427,7 @@ function tick(dt,t){
   }
   if(shake>0){shake=Math.max(0,shake-dt*2);cam.position.x+=(Math.random()-.5)*shake;cam.position.y+=(Math.random()-.5)*shake}
   for(const b of bits)if(b.visible){b.v.y-=32*dt;b.position.addScaledVector(b.v,dt);b.rotation.x+=dt*5;b.rotation.y+=dt*4;if(b.position.y<0)b.visible=false}
-  R.render(scene,cam);drawRope();
+  R.render(scene,cam);
 }
 
 /* ---------- Turn flow ---------- */
@@ -454,7 +444,7 @@ function toMapPhase(fresh){aim.pull=0;aim.drag=null;G.phase='map';if(fresh)G.sel
 function toAim(){if(!R)return;const c=cat();G.phase='aim';aim={yaw:c.yaw||0,pull:0,drag:null};fly=null;puffs.forEach(p=>p.visible=false);bits.forEach(p=>p.visible=false);refreshProps();
   const l=G.last[G.turn];marker.visible=!!l;if(marker.visible){const e=l.path[l.path.length-1];marker.position.set(e[0],ground(...e)+1,e[1]);marker.material.color.set(COL[G.turn])}
   poseMe();show('view');ui()}
-function show(which){map.style.display=which=='map'?'block':'none';view.style.display=rope.style.display=which=='map'?'none':'block';mapDirty=true}
+function show(which){map.style.display=which=='map'?'block':'none';view.style.display=which=='map'?'none':'block';mapDirty=true}
 function card(h,msg,btn,fn,solidBg,names){$('h').textContent=h;$('msg').textContent=msg;$('ok').textContent=btn;$('names').hidden=names!==true;$('opts').hidden=!names;$('opts').open=names===true;$('opts').className=names===true?'bare':'';if(names!='rematch')$('stats').hidden=true;$('card').className=solidBg?'solid':'';$('card').hidden=false;$('ok').onclick=()=>{$('card').hidden=true;fn()};ui();if(!names)$('ok').focus()}
 function passTo(p){G.phase='pass';G.placer=p;const o=G.names[1-p];card(`${G.names[p]}, take the helm`,`${o}, look away. ${G.names[p]} is about to place a keep and ${TUNE.cats} catapults in secret.`,`I'm ${G.names[p]}, and ${o} isn't looking`,()=>{G.phase='place';hover=null;show('map');ui()},true)}
 function placed(){const p=G.placer;refreshLand(p);if(p==G.starter)return passTo(1-p);
@@ -548,7 +538,7 @@ addEventListener('pointerdown',e=>{if(!$('menu').hidden&&!e.target.closest('#men
 /* ---------- Boot ---------- */
 const TITLE=[$('h').textContent,$('msg').textContent];
 function title(){fly=null;aim={yaw:0,pull:0,drag:null};G.phase='title';for(const p of[0,1])refreshLand(p);show('map');card(...TITLE,'Start the war',()=>begin([$('n0').value.trim()||'Red',$('n1').value.trim()||'Blue'],0,limit(),tough()),false,true)}
-function size(){W=innerWidth;H=innerHeight;DPR=Math.min(2,devicePixelRatio||1);for(const c of[map,rope]){c.width=W*DPR;c.height=H*DPR}if(R){R.setPixelRatio(DPR);R.setSize(W,H,false);cam.aspect=W/H;cam.fov=W/H<1?58:42;cam.updateProjectionMatrix()}mapDirty=true}
+function size(){W=innerWidth;H=innerHeight;DPR=Math.min(2,devicePixelRatio||1);map.width=W*DPR;map.height=H*DPR;if(R){R.setPixelRatio(DPR);R.setSize(W,H,false);cam.aspect=W/H;cam.fov=W/H<1?58:42;cam.updateProjectionMatrix()}mapDirty=true}
 function start(saved){
   try{initGL()}catch(e){R=null;console.warn(e)}
   newGame(['Red','Blue'],0);size();

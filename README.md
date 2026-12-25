@@ -4,8 +4,9 @@ Game that Julius and I used to play
 
 A two-player, turn-based catapult game for one shared computer, drawn like an old illustrated sea map. Plan on a top-down map, then step behind the catapult and judge the shot by eye.
 
-**Version 1.0.1 (basic version)**
+**Version 1.0.2 (basic version)**
 
+- 1.0.2: removed the pull-back bar, so power is judged by eye.
 - 1.0.1: new graphics only. Ink-stroked cliffs and craters, a shoreline, shadows, 3D trees and a clearer aiming view. The rules are unchanged.
 - 1.0: first complete version.
 
