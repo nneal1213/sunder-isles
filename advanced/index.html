@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunder Isles: Advanced</title>
+<meta name="claude:search" content="A two-player, turn-based catapult game for one shared computer, with a new random pair of hilly islands every match. Preview the map, secretly place a keep and three catapults, then aim in first person with a normal or high shot. Boulders sink land and blast hills lower. Drawn like an old inked sea map. Similar to Worms or Scorched Earth.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="stage"><canvas id="view" aria-label="First-person view from the catapult"></canvas><canvas id="map" aria-label="Map of both islands"></canvas></div>
+<div id="edge"></div>
+
+<div id="top" hidden>
+  <div class="ruler" id="p0" style="--c:var(--red)"><b></b><div class="bar"><i></i><u></u></div><small></small></div>
+  <div id="wind"><svg width="46" height="46" viewBox="-23 -23 46 46" aria-hidden="true"><circle r="21" fill="none" stroke="#38230f" stroke-width="1.2"/><g id="arrow"><path d="M0-18L8 2L2-1V17H-2V-1L-8 2Z" fill="#38230f"/></g></svg><span id="windword"></span></div>
+  <div class="ruler" id="p1" style="--c:var(--blue)"><b></b><div class="bar"><i></i><u></u></div><small></small></div>
+</div>
+<div id="bottom" hidden><div id="say" role="status"></div><button id="back" class="quiet">Back to map</button><button id="undo" class="quiet">Undo</button><button id="again" class="quiet">Another map</button><fieldset id="shots"><legend class="sr">Shot</legend><label><input type="radio" name="shot" value="normal">Normal shot</label><label><input type="radio" name="shot" value="high">High shot</label></fieldset><button id="go"></button></div>
+<button id="gear" class="quiet" aria-label="Settings" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><g fill="none" stroke="#38230f"><circle r="7" stroke-width="2.4"/><circle r="2.4" stroke-width="1.8"/><path stroke-width="3.4" d="M0-8V-12M0 8V12M-8 0H-12M8 0H12M5.7-5.7L8.5-8.5M-5.7 5.7L-8.5 8.5M5.7 5.7L8.5 8.5M-5.7-5.7L-8.5-8.5"/></g></svg></button>
+<div id="menu" role="dialog" aria-label="Settings" hidden>
+  <div id="main"><button id="mute" class="quiet" aria-pressed="false">Sound on</button><button id="fresh" class="quiet">New game</button></div>
+  <div id="sure" hidden><p>End this game and go back to the start screen? It can't be recovered.</p><button id="keep" class="quiet">Keep playing</button><button id="wipe">End this game</button></div>
+</div>
+
+<div id="card" role="dialog" aria-labelledby="h"><div id="sheet">
+  <h1 id="h">Sunder Isles</h1>
+  <p id="msg">Unrolling the map…</p>
+  <div id="names"><label for="n0">Red ruler<input id="n0" maxlength="14" value="Red"></label><label for="n1">Blue ruler<input id="n1" maxlength="14" value="Blue"></label></div>
+  <div id="stats" hidden><table><thead><tr><th id="span"></th><th scope="col" id="s0"></th><th scope="col" id="s1"></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <details id="opts" class="bare" open><summary>Change settings for the rematch</summary>
+  <div id="limit" class="set"><label for="sink">An island is lost once <b id="sinkout">60%</b> of its land has sunk</label><input id="sink" type="range" min="20" max="90" step="5" value="60"><small><span>20%, quick game</span><span>90%, long siege</span></small></div>
+  <div id="tough" class="set"><label for="hits">A keep falls after <b id="hitsout">2 hits</b></label><input id="hits" type="range" min="1" max="6" step="1" value="2"><small><span>1, fragile</span><span>6, fortress</span></small></div></details>
+  <button id="ok" disabled>Find a map</button>
+  <a id="classic" href="../index.html">Play Classic instead</a>
+</div></div>
+<script>
+// Browsers refuse to load a page's separate files when it is opened straight from a folder
+if(location.protocol=='file:')document.getElementById('msg').textContent='Advanced has to be opened from a web address, not a folder. The README explains how.';
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

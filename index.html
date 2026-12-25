@@ -68,6 +68,7 @@ h1{font:400 clamp(34px,6vw,52px)/1.05 'IM Fell English SC',Georgia,serif;margin:
 #names{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:4px 0 20px;text-align:left}
 #names label,.set label{font-size:16px}.set{margin:0 0 18px}.set label{display:block}.set input{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}.set small{display:flex;justify-content:space-between;font-size:14px;margin-top:-6px}
 #names input{font:inherit;width:100%;min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:3px;background:#fffaea;color:var(--ink);user-select:text;-webkit-user-select:text}
+#advanced{display:block;margin:16px 0 0;font-size:16px;color:inherit;text-underline-offset:3px}#names[hidden]~#advanced{display:none}
 </style>
 <div id="card" role="dialog" aria-labelledby="h"><div id="sheet">
   <h1 id="h">Sunder Isles</h1>
@@ -78,6 +79,7 @@ h1{font:400 clamp(34px,6vw,52px)/1.05 'IM Fell English SC',Georgia,serif;margin:
   <div id="limit" class="set"><label for="sink">An island is lost once <b id="sinkout">60%</b> of its land has sunk</label><input id="sink" type="range" min="20" max="90" step="5" value="60"><small><span>20%, quick game</span><span>90%, long siege</span></small></div>
   <div id="tough" class="set"><label for="hits">A keep falls after <b id="hitsout">2 hits</b></label><input id="hits" type="range" min="1" max="6" step="1" value="2"><small><span>1, fragile</span><span>6, fortress</span></small></div></details>
   <button id="ok">Start the war</button>
+  <a id="advanced" href="advanced/">Try Advanced: random maps and hills</a>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
